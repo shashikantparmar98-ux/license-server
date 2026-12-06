@@ -42,19 +42,7 @@ async function createDemoTable() {
 }
 
 createDemoTable();
-// 🔍 DATABASE CONNECTION CHECK
-pool.query(`
-  SELECT
-    current_database() AS database_name,
-    current_user AS username,
-    current_schema() AS schema_name
-`)
-.then(result => {
-  console.log("🔍 DATABASE CHECK:", result.rows[0]);
-})
-.catch(err => {
-  console.error("❌ DATABASE CHECK FAILED:", err);
-});
+
 
 async function addKeyToDB(key) {
   await pool.query(
